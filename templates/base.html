@@ -1,0 +1,52 @@
+<ul class="nav-list">
+    <li class="nav-item">
+        <a href="{{ url_for('auth.login') }}" class="nav-link">Home &#9662;</a>
+        <ul class="submenu">
+            <li><a href="{{ url_for('auth.login') }}">Main Portal</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='overview') }}">Overview</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='updates') }}">Latest Updates</a></li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ url_for('lists.dashboard') }}" class="nav-link">My Lists &#9662;</a>
+        <ul class="submenu">
+            <li><a href="{{ url_for('lists.dashboard') }}">All Active Lists</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='shared-lists') }}">Shared Lists</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='archived-lists') }}">Archived Lists</a></li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ url_for('pages.view_page', slug='task-tracking') }}" class="nav-link">Features &#9662;</a>
+        <ul class="submenu">
+            <li><a href="{{ url_for('pages.view_page', slug='task-tracking') }}">Task Tracking</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='team-collaboration') }}">Team Collaboration</a></li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ url_for('pages.view_page', slug='user-guide') }}" class="nav-link">Resources &#9662;</a>
+        <ul class="submenu">
+            <li><a href="{{ url_for('pages.view_page', slug='user-guide') }}">User Guide</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='templates') }}">Templates</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='faq') }}">FAQ</a></li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ url_for('pages.view_page', slug='about') }}" class="nav-link">About &#9662;</a>
+        <ul class="submenu">
+            <li><a href="{{ url_for('pages.view_page', slug='about') }}">Our Team</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='mission') }}">Mission</a></li>
+        </ul>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ url_for('pages.view_page', slug='contact') }}" class="nav-link">Contact &#9662;</a>
+        <ul class="submenu">
+            <li><a href="{{ url_for('pages.view_page', slug='contact') }}">Support Desk</a></li>
+            <li><a href="{{ url_for('pages.view_page', slug='feedback') }}">Feedback</a></li>
+        </ul>
+    </li>
+</ul>
