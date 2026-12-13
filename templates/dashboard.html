@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}My Lists Dashboard{% endblock %}
+{% block content %}
+<div class="topbar">
+    <h2>My Task Lists</h2>
+</div>
+
+<div class="card">
+    <form method="POST" action="{{ url_for('lists.create_list') }}" class="row">
+        <input type="text" name="title" placeholder="New list name..." required>
+        <button type="submit">Create List</button>
+    </form>
+</div>
+
+{% for lst in lists %}
+<div class="card">
+    <div class="topbar" style="margin-bottom: 12px;">
+        <form method="POST" action="{{ url_for('lists.rename_list', list_id=lst.id) }}" class="row" style="flex: 1;">
+            <input type="text" name="title" value="{{ lst.title }}" required>
+            <button type="submit" class="secondary">Rename</button>
+        </form>
+        <span class="badge">{{ lst.open_count }} open</span>
+        <form method="POST" action="{{ url_for('lists.delete_list', list_id=lst.id) }}" onsubmit="return confirm('Delete this list and all its items?');">
+            <button type="submit" class="danger">Delete List</button>
+        </form>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        {% for item in lst.items %}
+        <div class="item-row">
+            <form method="POST" action="{{ url_for('lists.toggle_item', item_id=item.id) }}">
+                <button type="submit" class="secondary">{{ "Undo" if item.is_done else "Done" }}</button>
+            </form>
+            <form method="POST" action="{{ url_for('lists.edit_item', item_id=item.id) }}" class="row" style="flex: 1;">
+                <input type="text" name="content" value="{{ item.content }}" class="{{ 'done-text' if item.is_done else '' }}" required>
+                <button type="submit" class="secondary">Save</button>
+            </form>
+            <form method="POST" action="{{ url_for('lists.delete_item', item_id=item.id) }}">
+                <button type="submit" class="danger">X</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" action="{{ url_for('lists.add_item', list_id=lst.id) }}" class="row">
+        <input type="text" name="content" placeholder="Add a new item..." required>
+        <button type="submit">Add Item</button>
+    </form>
+</div>
+{% else %}
+<div class="card">
+    <p>You have no lists yet. Create one above to get started!</p>
+</div>
+{% endfor %}
+{% endblock %}
