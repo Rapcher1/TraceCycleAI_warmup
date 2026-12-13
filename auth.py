@@ -15,7 +15,7 @@ EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 def login():
     # Prevent already logged-in users from seeeing the login screen
     if current_user.is_authenticated:
-        return redirecte(url_for('lists.dashboard'))
+        return redirect(url_for('lists.dashboard'))
 
     if request.method == 'POST':
       #Nomarlize inputs to prevent whitespace and case bugs
@@ -26,7 +26,7 @@ def login():
       # validate email fields
       if not email or not password:
           flash("Please enter both an email and a password.", "error")
-          return render_templete('login.html')
+          return render_template('login.html')
 
       # Validate email format
         if not EMAIL_REGEX.match(email):
