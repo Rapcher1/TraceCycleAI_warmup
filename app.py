@@ -5,10 +5,11 @@ from dotenv import load_dotenv
 load_dotenv()  # must run before we read any os.environ values below
 
 from flask import Flask, jsonify
-from flask_login import LoginManager, UserMixin
+from flask_login import LoginManager
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from db import close_db, get_db, init_db
+from models import User
 
 app = Flask(__name__)
 
@@ -41,12 +42,6 @@ login_manager.init_app(app)
 login_manager.login_view = "auth.login"   # where to send logged-out users
 
 
-class User(UserMixin):
-    def __init__(self, id, email):
-        self.id = id
-        self.email = email
-
-
 @login_manager.user_loader
 def load_user(user_id):
     """Flask-Login calls this on each request to turn the session's user id into a User."""
@@ -66,8 +61,11 @@ init_db()                           # create tables if they don't exist
 from lists import bp as lists_bp      # lists.py names its Blueprint "bp"
 app.register_blueprint(lists_bp)
 
-# from auth import auth_bp            # uncomment when the auth module lands
-# app.register_blueprint(auth_bp)
+from auth import auth_bp
+app.register_blueprint(auth_bp)
+
+from templates.pages import pages_bp
+app.register_blueprint(pages_bp)
 
 
 @app.route("/health")

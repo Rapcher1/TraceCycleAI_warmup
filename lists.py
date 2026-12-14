@@ -88,8 +88,7 @@ def rename_list(list_id):
 @login_required
 def delete_list(list_id):
     check_list(list_id)
-    query("DELETE FROM items WHERE list_id = %s; "
-          "DELETE FROM lists WHERE id = %s", (list_id, list_id))
+    query("DELETE FROM lists WHERE id = %s", (list_id,))
     return back()
 
 
