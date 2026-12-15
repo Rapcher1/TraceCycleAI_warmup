@@ -1,3 +1,5 @@
+"""Content pages and their dynamic route."""
+
 from flask import Blueprint, render_template
 
 pages_bp = Blueprint("pages", __name__)
@@ -27,7 +29,7 @@ PAGE_CONTENT = {
     "about": {
         "title": "About Us",
         "subtitle": "Learn more about our platform and team.",
-        "body": "TaskPortal was built by a 5-person engineering team to make list management simple, fast, and accessible anywhere."
+        "body": "The WatchDogs' Task Site was built by a 5-person engineering team to make list management simple, fast, and accessible anywhere."
     },
     "contact": {
         "title": "Contact & Support",
