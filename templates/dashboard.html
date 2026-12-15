@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}My Lists Dashboard{% endblock %}
+{% block title %}My Lists Dashboard | The WatchDogs' Task Site{% endblock %}
 {% block content %}
 <div class="topbar">
     <h2>My Task Lists</h2>
@@ -26,7 +26,7 @@
     </div>
 
     <div style="margin-bottom: 12px;">
-        {% for item in lst.items %}
+        {% for item in lst["items"] %}
         <div class="item-row">
             <form method="POST" action="{{ url_for('lists.toggle_item', item_id=item.id) }}">
                 <button type="submit" class="secondary">{{ "Undo" if item.is_done else "Done" }}</button>
