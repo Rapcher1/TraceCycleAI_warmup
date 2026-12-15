@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}TaskPortal Website{% endblock %}</title>
+    <title>{% block title %}The WatchDogs' Task Site{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <!-- 1. TOP LOGIN PORTAL BAR -->
     <div class="top-portal-bar">
         <div class="nav-wrapper portal-inner">
-            <span class="portal-welcome">Welcome to TaskPortal</span>
+            <span class="portal-welcome">Welcome to The WatchDogs' Task Site</span>
             <div class="portal-actions">
                 {% if current_user.is_authenticated %}
                     <span class="portal-user">Signed in as <strong>{{ current_user.email }}</strong></span>
@@ -29,11 +29,13 @@
     <!-- 2. MAIN NAVIGATION BAR WITH LOGO + 6 PAGES & SUBMENUS -->
     <header class="main-header">
         <div class="nav-wrapper header-inner">
-            <!-- Top-Left Logo Placeholder -->
             <a href="{{ url_for('auth.login') }}" class="brand-logo">
-                <!-- Replace the div below with <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo"> when ready -->
-                <div class="logo-placeholder">LOGO</div>
-                <span class="brand-name">SiteName</span>
+                <img
+                    class="brand-logo-image"
+                    src="{{ url_for('static', filename='logo.png') }}"
+                    alt="The WatchDogs' Task Site logo"
+                >
+                <span class="brand-name">The WatchDogs' Task Site</span>
             </a>
 
             <!-- Mobile Hamburger Toggle -->
@@ -57,41 +59,41 @@
                         <a href="{{ url_for('lists.dashboard') }}" class="nav-link">Page 2: My Lists &#9662;</a>
                         <ul class="submenu">
                             <li><a href="{{ url_for('lists.dashboard') }}">All Active Lists</a></li>
-                            <li><a href="#">Shared Lists</a></li>
-                            <li><a href="#">Archived Lists</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='shared-lists') }}">Shared Lists</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='archived-lists') }}">Archived Lists</a></li>
                         </ul>
                     </li>
 
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Page 3: Features &#9662;</a>
+                        <a href="{{ url_for('pages.view_page', slug='task-tracking') }}" class="nav-link">Page 3: Features &#9662;</a>
                         <ul class="submenu">
-                            <li><a href="#">Task Tracking</a></li>
-                            <li><a href="#">Team Collaboration</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='task-tracking') }}">Task Tracking</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='team-collaboration') }}">Team Collaboration</a></li>
                         </ul>
                     </li>
 
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Page 4: Resources &#9662;</a>
+                        <a href="{{ url_for('pages.view_page', slug='user-guide') }}" class="nav-link">Page 4: Resources &#9662;</a>
                         <ul class="submenu">
-                            <li><a href="#">User Guide</a></li>
-                            <li><a href="#">Templates</a></li>
-                            <li><a href="#">FAQ</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='user-guide') }}">User Guide</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='templates') }}">Templates</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='faq') }}">FAQ</a></li>
                         </ul>
                     </li>
 
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Page 5: About &#9662;</a>
+                        <a href="{{ url_for('pages.view_page', slug='about') }}" class="nav-link">Page 5: About &#9662;</a>
                         <ul class="submenu">
-                            <li><a href="#">Our Team</a></li>
-                            <li><a href="#">Mission</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='our-team') }}">Our Team</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='mission') }}">Mission</a></li>
                         </ul>
                     </li>
 
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Page 6: Contact &#9662;</a>
+                        <a href="{{ url_for('pages.view_page', slug='contact') }}" class="nav-link">Page 6: Contact &#9662;</a>
                         <ul class="submenu">
-                            <li><a href="#">Support Desk</a></li>
-                            <li><a href="#">Feedback</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='support-desk') }}">Support Desk</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='feedback') }}">Feedback</a></li>
                         </ul>
                     </li>
                 </ul>
