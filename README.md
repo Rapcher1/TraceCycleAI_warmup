@@ -132,7 +132,6 @@ Built by a five-person team, with each member owning separate files:
 | Rapcher1     | Templates and styling |
 | AZ259        | Tests, README, judge account, submission |
 
-`<Replace "Person N" with real names>`
 # TraceCycleAI Warmup
 
 This repository contains a Flask task-list application backed by PostgreSQL.
