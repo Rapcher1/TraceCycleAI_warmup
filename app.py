@@ -11,14 +11,6 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from auth import User, auth_bp
 from db import close_db, get_db, init_db
 
-from pages import pages_bp
-
-# Register blueprints
-app.register_blueprint(auth_bp)
-app.register_blueprint(lists_bp)
-app.register_blueprint(pages_bp)
-
-
 app = Flask(__name__)
 
 # ---------- Secret key (from environment, never hard-coded) ----------
