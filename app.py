@@ -11,6 +11,8 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from auth import User, auth_bp
 from db import close_db, get_db, init_db
 
+
+
 app = Flask(__name__)
 
 # ---------- Secret key (from environment, never hard-coded) ----------
