@@ -126,11 +126,11 @@ Built by a five-person team, with each member owning separate files:
 
 | Member   | Area |
 |----------|------|
-| Person 1 | App setup, database, deployment |
-| Person 2 | Authentication |
-| Person 3 | Lists and items |
-| Person 4 | Templates and styling |
-| Person 5 | Tests, README, judge account, submission |
+| Rapcher1     | App setup, database, deployment |
+| ambanigodwin | Authentication |
+| Hardergwn    | Lists and items |
+| Rapcher1     | Templates and styling |
+| AZ259        | Tests, README, judge account, submission |
 
 `<Replace "Person N" with real names>`
 # TraceCycleAI Warmup
