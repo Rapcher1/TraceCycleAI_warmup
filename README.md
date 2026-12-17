@@ -4,7 +4,7 @@ A small multi-user web app for keeping private to-do lists. Each user signs up, 
 
 ## Live demo
 
-- **Live URL (HTTPS):** `<PASTE LIVE URL HERE>`
+- **Live URL (HTTPS):** `https://p1-atf-warmup.onrender.com/`
 - **Repository:** https://github.com/Rapcher1/TraceCycleAI_warmup
 
 ### Judge test account
