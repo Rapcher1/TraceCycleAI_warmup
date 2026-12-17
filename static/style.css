@@ -393,3 +393,24 @@ button.danger:hover {
         flex-wrap: wrap;
     }
 }
+
+/* Your single reusable container */
+.page-section {
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Subdivides the container into responsive columns */
+.local-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Optional styling for the subdivided boxes inside */
+.sub-box {
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
