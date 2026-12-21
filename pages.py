@@ -27,9 +27,9 @@ PAGE_CONTENT = {
         "body": "Your lists and items are saved securely on our server and stay private to your account."
     },
     "about": {
-        "title": "About Us",
-        "subtitle": "Learn more about our platform and team.",
-        "body": "The WatchDogs' Task Site was built by a 5-person engineering team to make list management simple, fast, and accessible anywhere."
+        "title": "About TraceCycle",
+        "subtitle": "A clearer, more trusted trail for recycling records.",
+        "body": "TraceCycle connects waste records from KEPRO members, collectors, and recyclers. It helps staff spot duplicate records, mismatches, unusual quantities, and late updates, while keeping people in control of every final decision."
     },
     "contact": {
         "title": "Contact & Support",

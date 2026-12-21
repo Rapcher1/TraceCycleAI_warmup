@@ -367,11 +367,11 @@ def test_pages_include_mobile_viewport(client):
     assert 'name="viewport"' in html
 
 
-def test_subdivision_content_is_visible_when_logged_in_and_out(client, flask_app):
-    assert "Subdivision 1" in client.get("/").get_data(as_text=True)
+def test_about_tracecycle_is_visible_when_logged_in_and_out(client, flask_app):
+    assert "About TraceCycle" in client.get("/").get_data(as_text=True)
 
     authenticated_client, _ = logged_in_client(flask_app)
-    assert "Subdivision 1" in dashboard(authenticated_client)
+    assert "About TraceCycle" in dashboard(authenticated_client)
 
 
 def test_health_endpoint_reports_ok(client):
