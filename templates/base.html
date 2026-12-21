@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}The WatchDogs' Task Site{% endblock %}</title>
+    <title>{% block title %}TraceCycle{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <!-- 1. TOP LOGIN PORTAL BAR -->
     <div class="top-portal-bar">
         <div class="nav-wrapper portal-inner">
-            <span class="portal-welcome">Welcome to The WatchDogs' Task Site</span>
+            <span class="portal-welcome">Welcome to TraceCycle</span>
             <div class="portal-actions">
                 {% if current_user.is_authenticated %}
                     <span class="portal-user">Signed in as <strong>{{ current_user.email }}</strong></span>
@@ -33,9 +33,9 @@
                 <img
                     class="brand-logo-image"
                     src="{{ url_for('static', filename='logo.png') }}"
-                    alt="The WatchDogs' Task Site logo"
+                    alt="TraceCycle logo"
                 >
-                <span class="brand-name">The WatchDogs' Task Site</span>
+                <span class="brand-name">TraceCycle</span>
             </a>
 
             <!-- Mobile Hamburger Toggle -->
@@ -47,7 +47,7 @@
             <nav id="mainNav" class="main-nav">
                 <ul class="nav-list">
                     <li class="nav-item">
-                        <a href="{{ url_for('auth.login') }}" class="nav-link">Page 1: Home &#9662;</a>
+                        <a href="{{ url_for('auth.login') }}" class="nav-link">Home &#9662;</a>
                         <ul class="submenu">
                             <li><a href="#">Subpage 1.1</a></li>
                             <li><a href="#">Subpage 1.2</a></li>
@@ -56,7 +56,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a href="{{ url_for('lists.dashboard') }}" class="nav-link">Page 2: My Lists &#9662;</a>
+                        <a href="{{ url_for('lists.dashboard') }}" class="nav-link">My Lists &#9662;</a>
                         <ul class="submenu">
                             <li><a href="{{ url_for('lists.dashboard') }}">All Active Lists</a></li>
                             <li><a href="{{ url_for('pages.view_page', slug='shared-lists') }}">Shared Lists</a></li>
