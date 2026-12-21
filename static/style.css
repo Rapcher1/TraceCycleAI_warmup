@@ -440,3 +440,28 @@ button.danger:hover {
   color: #64748b;
   text-align: center;
 }
+
+.home-colour-band {
+  margin: 1.5rem 0;
+  padding: 2rem;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #d1fae5, #bfdbfe, #ede9fe);
+  color: #1f2937;
+  text-align: center;
+}
+
+.home-colour-band h2 {
+  margin-top: 0;
+}
+
+.home-image-placeholder {
+  min-height: 220px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  color: #64748b;
+}
