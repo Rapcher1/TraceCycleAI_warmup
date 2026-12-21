@@ -459,3 +459,130 @@ button.danger:hover {
   color: #4b5563;
   text-align: center;
 }
+
+.home-highlight {
+  margin: 1.5rem auto;
+  padding: 2rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d1fae5, #bfdbfe, #ede9fe);
+  color: #1f2937;
+  text-align: center;
+}
+
+.home-highlight h2 {
+  margin-top: 0;
+}
+
+.home-image-placeholder {
+  display: flex;
+  min-height: 240px;
+  margin: 1.5rem auto 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  color: #64748b;
+  text-align: center;
+}
+
+.home-colour-band {
+  margin: 1.5rem 0;
+  padding: 2rem;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #d1fae5, #bfdbfe, #ede9fe);
+  color: #1f2937;
+  text-align: center;
+}
+
+.home-colour-band h2 {
+  margin-top: 0;
+}
+
+.home-image-placeholder {
+  min-height: 220px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  color: #64748b;
+}
+
+
+/* footer*/
+.site-footer {
+  width: 100%;
+  margin-top: 3rem;
+  background-color: #e8f1fb;
+  color: #1f2937;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.footer-logo-placeholder {
+  display: flex;
+  width: 150px;
+  min-height: 60px;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #7b9cc2;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #365676;
+  font-weight: 700;
+}
+
+.footer-brand p {
+  max-width: 240px;
+  color: #4b6075;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-column h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.footer-column a {
+  color: #365676;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding: 1rem;
+  border-top: 1px solid #c8d8e8;
+  background-color: #dce9f6;
+  color: #4b6075;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
