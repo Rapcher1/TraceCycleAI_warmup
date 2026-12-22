@@ -1,0 +1,168 @@
+TraceCycle Project Proposal Document
+
+Challenge Partner: KEPRO (Kenya Extended Producer Responsibility Organisation)
+
+Challenge Track: Waste Management / Circular Economy / Compliance
+
+Tagline: "Every kilogram counted, every member fairly credited."
+
+
+1. Project Overview
+
+TraceCycle is an AI-powered waste reconciliation and verification system that ensures KEPRO members, as both waste producers and value chain actors, are accurately and fairly credited for the waste they declare, collect, recover, and recycle. It matches records across three parties (declarations, collections, recoveries), flags discrepancies with explainable evidence, and produces auditable NEMA-ready reports.
+
+
+2. Problem Statement
+
+KEPRO members sit on both sides of the waste value chain. Credit for contribution is vulnerable to four failure points: inconsistent reporting formats, manual data entry errors, delayed updates, and cross-chain mismatches where a producer's declaration never cleanly matches a collector's or recycler's record.
+
+The consequences are serious. Members dispute credited volumes, the Membership and Compliance team burns time on manual verification, and NEMA reporting carries reliability risk. If declared tonnage doesn't reconcile with what was actually recovered, someone is unfairly credited and national recovery figures are wrong.
+
+The core failure is entity matching and anomaly detection at scale, reconciling thousands of records that use different names, units, and timestamps. Rule-based matching breaks on messy real-world data. This is a classic AI-assisted reconciliation problem.
+
+
+3. Proposed Solution
+
+Core MVP features:
+
+Reconciliation Engine. Ingests three record streams (Declarations, Collections, Recoveries) and automatically matches records using a hybrid approach: deterministic rules for exact IDs, codes, and weights; Splink for probabilistic fuzzy matching; and Gemini Flash for semantic normalization of ambiguous free-text fields. Every match receives a confidence score (matched, partial, unmatched, anomalous) and a stored rationale.
+
+Member Dashboard and Compliance Console. Members see declared versus verified collected versus verified recovered tonnage, with flagged records explained in plain language. Compliance officers work an exception-based discrepancy queue ranked by impact, resolving each with one click (accept, request correction, escalate).
+
+NEMA Reporting. Exportable recovery totals with clickable data lineage back to source records, plus immutable report snapshots for audit defense.
+
+
+4. AI Tools and Techniques (4 tools)
+
+Splink (Probabilistic Record Linkage). Open-source Fellegi-Sunter implementation that links records lacking unique IDs by calculating match probabilities at scale, without labeled training data.
+
+Deterministic Rule Engine. Matches exact member IDs, material codes, and weight tolerances (±2%) with fully explainable logic before AI is invoked, ensuring most records avoid probabilistic uncertainty.
+
+Isolation Forest (Anomaly Detection). Unsupervised algorithm isolating outliers via random splits that flags unusual weight deviations or duplicate patterns without labeled examples.
+
+SHAP (Explainability). Game-theory tool assigning feature contribution scores, showing officers exactly why a record was flagged (for example, "weight 3.5 standard deviations above average") rather than a black-box alert.
+
+Compliance infrastructure (3 layers): Data Sovereignty Layer (Kenya-hosted processing, Data Protection Act compliance), Audit Layer (tamper-evident logging of all AI decisions and human overrides), and HITL Interface (compliance officers confirm every AI flag before credit changes).
+
+
+5. Why AI, and Simpler Options Considered
+
+AI is needed because KEPRO's core problem defeats deterministic approaches.
+
+Simpler options considered: Pure rule-based exact matching, fast and explainable but fails on typos, name variants, and missing identifiers, precisely KEPRO's discrepancy causes. Manual spreadsheet reconciliation, which does not scale to thousands of cross-party records and introduces transcription errors. Simple threshold alerts, where fixed deviation percentages generate overwhelming false positives without learning member-specific patterns.
+
+Why AI and machine learning: Splink recovers fuzzy matches rules miss, Isolation Forest detects subtle anomalies, and SHAP keeps decisions explainable for compliance. The hybrid approach balances precision, scalability, and auditability.
+
+
+6. Other Technologies and Development Approach
+
+Supporting technologies: PostgreSQL for unified records, match rationales, and audit trails. FastAPI for the backend. React for responsive dashboards. Pandas-based parsers for CSV and Excel ingestion with validation. Docker for consistent deployment on Kenyan hosting.
+
+Development approach: MVP methodology. Build the reconciliation engine first on synthetic and anonymized records, validate matching logic with KEPRO's compliance team, then layer dashboards and reporting. Agile one-to-two-week sprints allow course correction. Prove the four-step demo (upload, reconcile, resolve, report) before adding polish.
+
+
+7. Data Needed, Sources, and Permissions
+
+Data: Member declaration data (packaging volumes) from KEPRO's member database; collection and recovery records from KEPRO's outsourced database; weight evidence from scales, invoices, and delivery receipts; NEMA reporting data, due annually by 31 January.
+
+Permissions: Written data-sharing agreement with KEPRO and its outsourced database manager. Compliance with Kenya's Data Protection Act 2019 (ODPC) for personal data, covering transparency, consent, minimization, and secure storage. Early NEMA engagement to align report formats, since NEMA retains final custody of EPR data. Anonymized sample records for MVP development.
+
+
+8. LLM Platform and Credit Usage
+
+We will use ATF-provided Google Cloud credits on Vertex AI (Gemini Flash) exclusively for ambiguous record pairs that Splink and rules cannot resolve, roughly 10 to 20 percent of records. At about $1.50 per 1 million input tokens, processing 10,000 to 50,000 pairs costs under $20, plus Splink compute and hosting. All inference runs within GCP, satisfying Kenya's data sovereignty requirements.
+
+Team of five: Two on data engineering and Splink, two on backend and audit layer, one on frontend, HITL, LLM integration, and compliance documentation. Credits pooled centrally with usage tracking.
+
+
+9. Demo Day Plan
+
+By Demo Day, we will demonstrate a working end-to-end MVP.
+
+Upload. Three messy record sets (declarations, collections, recoveries) in different formats, proving normalization works.
+
+Reconcile. Hybrid engine in action: rules match clear cases, Splink recovers fuzzy matches, Gemini Flash resolves ambiguous free-text pairs, with confidence scores and rationales displayed.
+
+Resolve. A compliance officer reviews an AI-flagged discrepancy, sees the SHAP explanation, and resolves it via the HITL interface in one click.
+
+Report. Export a NEMA-style recovery total with clickable data lineage.
+
+Not ready by Demo Day: live KEPRO database integration, full retention policies, and SMS corrections. These are Phase 2 items.
+
+For employers: this proves hybrid AI design, probabilistic matching, responsible LLM integration, and compliance infrastructure, built by five people.
+
+
+10. Testing Plan
+
+How: Use Splink's evaluation tools to compare predictions against manually annotated ground-truth data, calculating precision and recall. First test on synthetic data, then KEPRO compliance officers perform User Acceptance Testing on real workflows.
+
+When: Continuously during development (unit and integration testing), with formal UAT before Demo Day once the four-step demo runs stably.
+
+With whom: Internally, the team validates technically. Externally, KEPRO's Membership and Compliance team members, as end users, participate in UAT. KEPRO's data manager verifies field mapping. All testing uses anonymized or synthetic data per Kenya's Data Protection Act.
+
+
+11. Risks to Delivery and Mitigation
+
+KEPRO data access delays. Build on synthetic and anonymized data; treat live integration as Phase 2.
+
+LLM and pipeline failures. Rules handle most records; LLM only touches ambiguous pairs; every AI decision logged.
+
+Entity resolution false positives. Hard rule-based vetoes; human confirmation before any credit changes.
+
+Team capacity across five members. Clear ownership split and weekly integration checkpoints.
+
+Kenyan infrastructure constraints. Lightweight interface, CSV bulk upload, low-bandwidth design.
+
+
+12. Risks to Users and Mitigation
+
+False matching causes unfair credits. Hard rule constraints, human confirmation before credit changes, and a member challenge and correction channel.
+
+Opaque AI decisions. SHAP explanations in plain language for every decision, with notifications to affected members.
+
+Data privacy. Data minimization, anonymized or synthetic test data, access controls, and Data Protection Act compliance.
+
+Insufficient human oversight. Compliance officers confirm every AI flag before it affects credit.
+
+Bias against small members. Regular fairness audits across member sizes using precision and recall.
+
+
+13. Impact
+
+Primary aim: Social impact, ensuring KEPRO members are accurately and fairly credited for waste they declare, collect, recover, and recycle, strengthening trust, accountability, and compliance across Kenya's EPR system. This directly addresses KEPRO's challenge of record discrepancies undermining fair recognition and reliable NEMA reporting.
+
+Example outcome: A small recycler in Nairobi's Dandora area collects 8 tonnes of PET bottles. Currently, a name spelling mismatch and delayed collector update mean only 5 tonnes are credited, so she loses recognition and income. With TraceCycle, Splink and Gemini Flash reconcile the records despite messy data, the compliance officer confirms via HITL, and her dashboard shows the full 8 tonnes verified. She receives fair credit, the dispute resolves in hours, and NEMA's report reflects the true figure.
+
+Direct beneficiaries: KEPRO members (accurate credit, evidence-based dispute resolution), KEPRO Compliance team (shift from manual reconciliation to exception handling), NEMA (reliable auditable reports), and the wider EPR system (trust driving participation).
+
+Indirect beneficiaries: Citizens and communities (cleaner neighborhoods, better public health), waste pickers and informal recyclers (stable income opportunities), government regulators beyond NEMA (evidence-based policy, tax enforcement, county planning), investors and development partners (reduced risk, green financing), and the environment (less plastic leakage, circular economy goals).
+
+
+14. Success Indicators
+
+Match accuracy. Measured by precision and recall against ground truth using Splink tools. Target: precision at least 95 percent, recall at least 85 percent.
+
+Discrepancy resolution time. Measured by average hours from flag to resolution in the audit log. Target: under 48 hours.
+
+Member credit accuracy. Measured by percentage of records reconciling within ±2 percent tolerance. Target: at least 90 percent.
+
+Dispute rate. Measured by disputes per quarterly reporting period. Target: 30 percent reduction by pilot end.
+
+Compliance workload reduction. Measured by percentage of records auto-resolved without manual review. Target: at least 70 percent.
+
+NEMA report reliability. Measured by lineage completeness and audit findings count. Target: zero gaps, zero findings.
+
+User adoption. Measured by active members using the dashboard monthly. Target: at least 60 percent within three months.
+
+
+15. Next Steps, Scaling, and Barriers
+
+Next steps: Top ATF teams receive cash prizes, funding access, and job fast-tracking. Post-challenge, TraceCycle pursues a paid pilot with KEPRO, converting the MVP into a production reconciliation layer for its 1,213 members across 47 counties.
+
+Scaling: Vertically, add waste streams (e-waste, textiles) and other Kenyan PROs (PAKPRO, EPROK, HAPROK). Horizontally, license the generic engine to African EPR schemes facing identical verification gaps.
+
+Barriers: Regulatory uncertainty, with EPR enforcement suspended since May 2025, mitigated by positioning as a compliance-readiness tool. Infrastructure gaps, addressed through low-bandwidth design and county rollout. Data protection, addressed through Kenya-hosted processing and a DPIA before pilot. Talent and funding constraints, addressed through ATF mentorship, Google.org credits, and a lean team.
+
+
+
+

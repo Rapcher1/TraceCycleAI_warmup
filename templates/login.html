@@ -17,6 +17,20 @@
             <span class="status-dot"></span>
             <span>One verified recovery trail</span>
             <span class="preview-label">CONCEPT</span>
+<section class="hero-banner">
+    <h1>TraceCycle</h1>
+    <p>Connecting recycling records into one trusted, evidence-backed trail.</p>
+</section>
+
+
+
+<div class="card login-card">
+    <h2>Login or Create Account</h2>
+    <p class="muted-text">Sign in below to open your personal lists dashboard.</p>
+    <form method="POST" action="{{ url_for('auth.login') }}">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email" placeholder="you@example.com" required>
         </div>
         <div class="record-stream">
             <span class="stream-icon">01</span>
