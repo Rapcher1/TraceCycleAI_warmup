@@ -17,12 +17,12 @@
             <div class="portal-actions">
                 {% if current_user.is_authenticated %}
                     <span class="portal-user">Signed in as <strong>{{ current_user.email }}</strong></span>
-                    <a href="{{ url_for('lists.dashboard') }}" class="portal-link">Workspace</a>
+                    <a href="{{ url_for('lists.dashboard') }}" class="portal-link">My Lists</a>
                     <form method="POST" action="{{ url_for('auth.logout') }}" style="display:inline;">
                         <button type="submit" class="portal-btn">Log Out</button>
                     </form>
                 {% else %}
-                    <a href="{{ url_for('auth.login') }}#member-access" class="portal-btn">Member access</a>
+                    <a href="{{ url_for('auth.login') }}" class="portal-btn">Member Login / Sign Up</a>
                 {% endif %}
             </div>
         </div>
@@ -48,19 +48,49 @@
             <nav id="mainNav" class="main-nav">
                 <ul class="nav-list">
                     <li class="nav-item">
-                        <a href="{{ url_for('auth.login') }}" class="nav-link">Home</a>
+                        <a href="{{ url_for('auth.login') }}" class="nav-link">Home &#9662;</a>
+                        <ul class="submenu">
+                            <li><a href="#">Subpage 1.1</a></li>
+                            <li><a href="#">Subpage 1.2</a></li>
+                            <li><a href="#">Subpage 1.3</a></li>
+                        </ul>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ url_for('auth.login') }}#how-it-works" class="nav-link">How it works</a>
+                        <a href="{{ url_for('lists.dashboard') }}" class="nav-link">My Lists &#9662;</a>
+                        <ul class="submenu">
+                            <li><a href="{{ url_for('lists.dashboard') }}">All Active Lists</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='shared-lists') }}">Shared Lists</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='archived-lists') }}">Archived Lists</a></li>
+                        </ul>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ url_for('auth.login') }}#impact" class="nav-link">Our impact</a>
+                        <a href="{{ url_for('pages.view_page', slug='task-tracking') }}" class="nav-link">Page 3: Features &#9662;</a>
+                        <ul class="submenu">
+                            <li><a href="{{ url_for('pages.view_page', slug='task-tracking') }}">Task Tracking</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='team-collaboration') }}">Team Collaboration</a></li>
+                        </ul>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ url_for('pages.view_page', slug='about') }}" class="nav-link">About</a>
+                        <a href="{{ url_for('pages.view_page', slug='user-guide') }}" class="nav-link">Page 4: Resources &#9662;</a>
+                        <ul class="submenu">
+                            <li><a href="{{ url_for('pages.view_page', slug='user-guide') }}">User Guide</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='templates') }}">Templates</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='faq') }}">FAQ</a></li>
+                        </ul>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ url_for('pages.view_page', slug='contact') }}" class="nav-link">Contact</a>
+                        <a href="{{ url_for('pages.view_page', slug='about') }}" class="nav-link">Page 5: About &#9662;</a>
+                        <ul class="submenu">
+                            <li><a href="{{ url_for('pages.view_page', slug='our-team') }}">Our Team</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='mission') }}">Mission</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('pages.view_page', slug='contact') }}" class="nav-link">Page 6: Contact &#9662;</a>
+                        <ul class="submenu">
+                            <li><a href="{{ url_for('pages.view_page', slug='support-desk') }}">Support Desk</a></li>
+                            <li><a href="{{ url_for('pages.view_page', slug='feedback') }}">Feedback</a></li>
+                        </ul>
                     </li>
                 </ul>
             </nav>
