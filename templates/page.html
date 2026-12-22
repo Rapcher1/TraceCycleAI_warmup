@@ -1,18 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ page.title }} | TraceCycle{% endblock %}
 {% block content %}
-<div class="card">
-    <h1 style="margin-top: 0;">{{ page.title }}</h1>
-    <p style="color: #4b5563; font-size: 16px;">{{ page.subtitle }}</p>
-    <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 16px 0;">
-    <p style="line-height: 1.6;">{{ page.body }}</p>
-
-    <div style="margin-top: 20px;">
-        {% if current_user.is_authenticated %}
-            <a href="{{ url_for('lists.dashboard') }}"><button type="button">Go to My Lists</button></a>
-        {% else %}
-            <a href="{{ url_for('auth.login') }}"><button type="button">Log In or Sign Up</button></a>
-        {% endif %}
-    </div>
-</div>
+<article class="project-page">
+    <p class="eyebrow">TRACECYCLE · WASTE RECONCILIATION</p>
+    <h1>{{ page.title }}</h1>
+    <p class="project-page-subtitle">{{ page.subtitle }}</p>
+    <div class="project-page-body">{{ page.body }}</div>
+    {% if current_user.is_authenticated %}
+        <a class="button-link" href="{{ url_for('lists.dashboard') }}">Open workspace</a>
+    {% else %}
+        <a class="button-link" href="{{ url_for('auth.login') }}#member-access">Member access</a>
+    {% endif %}
+</article>
 {% endblock %}

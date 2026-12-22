@@ -1,6 +1,22 @@
 {% extends "base.html" %}
 {% block title %}TraceCycle | Verified Recycling Records{% endblock %}
 {% block content %}
+<section class="landing-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">WASTE RECONCILIATION · CIRCULAR ECONOMY</p>
+        <h1>Every kilogram counted.<br><span>Every member fairly credited.</span></h1>
+        <p class="hero-description">
+            TraceCycle brings declarations, collections, and recoveries into one
+            evidence-backed trail, helping teams resolve discrepancies with confidence.
+        </p>
+        <a class="button-link" href="#how-it-works">Explore the approach <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">Designed for KEPRO members, compliance teams, and a more accountable recovery chain.</p>
+    </div>
+    <div class="reconciliation-card" aria-label="Illustration of the three record streams TraceCycle reconciles">
+        <div class="reconciliation-heading">
+            <span class="status-dot"></span>
+            <span>One verified recovery trail</span>
+            <span class="preview-label">CONCEPT</span>
 <section class="hero-banner">
     <h1>TraceCycle</h1>
     <p>Connecting recycling records into one trusted, evidence-backed trail.</p>
@@ -16,55 +32,84 @@
             <label for="email">Email Address</label>
             <input id="email" type="email" name="email" placeholder="you@example.com" required>
         </div>
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input id="password" type="password" name="password" placeholder="At least 6 characters" required>
+        <div class="record-stream">
+            <span class="stream-icon">01</span>
+            <span><strong>Declarations</strong><small>What members report</small></span>
+            <span class="stream-check" aria-hidden="true">↘</span>
         </div>
-        <div class="row">
-            <button type="submit" name="action" value="login">Log In</button>
-            <button type="submit" name="action" value="register" class="secondary">Create Account</button>
+        <div class="record-stream">
+            <span class="stream-icon">02</span>
+            <span><strong>Collections</strong><small>What collectors record</small></span>
+            <span class="stream-check" aria-hidden="true">→</span>
         </div>
-    </form>
-</div>
-
-<section class="page-section">
-    <h2>About TraceCycle</h2>
-    
-    <div class="local-grid">
-        <div class="sub-box">
-            <h3>A clearer recycling trail</h3>
-            <p>TraceCycle links waste records from KEPRO members, collectors, and recyclers, helping teams follow each batch through the recycling process.</p>
+        <div class="record-stream">
+            <span class="stream-icon">03</span>
+            <span><strong>Recoveries</strong><small>What recyclers verify</small></span>
+            <span class="stream-check" aria-hidden="true">↗</span>
         </div>
-        
-        <div class="sub-box image-sub-box">
-            <div class="image-placeholder">
-                
-            
-            </div>
+        <div class="trail-result">
+            <span class="result-mark" aria-hidden="true">✓</span>
+            <span><strong>Evidence connected</strong><small>Review the exceptions. Keep people in control.</small></span>
         </div>
-        
-        <div class="sub-box">
-            <h3>Evidence-led checks</h3>
-            <p>TraceCycle helps flag duplicate records, mismaatches, unususal quantities, and late updates. Staff reviews evidence and make every final decision. </p>
-        </div> 
     </div>
-
-    <p class="about-outcome">The goal: accurate member credit, faster dispute resolution, and trusted reporting to NEMA.</p>
 </section>
 
-<div class="about-link-wrap">
-    <a class="about-link" href="{{ url_for('pages.view_page', slug='about') }}">
-        Learn More About TraceCycle
-    </a>
-</div>
-
-<section class="home-highlight">
-    <h2>Building a more trusted recycling journey</h2>
-    <p>TraceCycle brings records together to help make recycling data clearer and more reliable.</p>
+<section class="value-section" id="how-it-works">
+    <div class="section-heading">
+        <p class="eyebrow">A PRACTICAL, EXPLAINABLE APPROACH</p>
+        <h2>From scattered records to a trusted picture</h2>
+        <p>Start with clear rules, use AI where records are ambiguous, and leave every final decision with a person.</p>
+    </div>
+    <div class="value-grid">
+        <article class="value-card">
+            <span class="value-number">01 / CONNECT</span>
+            <h3>Bring records together</h3>
+            <p>Compare declaration, collection, and recovery records, even when names, formats, and timestamps differ.</p>
+        </article>
+        <article class="value-card">
+            <span class="value-number">02 / EXPLAIN</span>
+            <h3>Show why records differ</h3>
+            <p>Use a hybrid matching approach to surface likely links and unusual values with evidence people can inspect.</p>
+        </article>
+        <article class="value-card">
+            <span class="value-number">03 / VERIFY</span>
+            <h3>Keep people in control</h3>
+            <p>Give compliance officers an exception queue to review, resolve, or escalate before any credit changes.</p>
+        </article>
+    </div>
 </section>
 
-<div class="home-image-placeholder">
-    <span>Your image will go here</span>
-</div>
+<section class="impact-band" id="impact">
+    <div>
+        <p class="eyebrow">BUILT FOR ACCOUNTABILITY</p>
+        <h2>Fairer credit. Faster reviews.<br>Reports with a clear trail.</h2>
+    </div>
+    <p>TraceCycle’s goal is to help members receive accurate recognition, reduce manual reconciliation work, and support dependable NEMA-ready reporting.</p>
+</section>
 
+<section class="access-section" id="member-access">
+    <div class="access-copy">
+        <p class="eyebrow">TRACECYCLE PORTAL</p>
+        <h2>Member access</h2>
+        <p>Sign in or create an account to continue to the project workspace.</p>
+        <p class="access-note">This project preview describes the proposed reconciliation experience. AI matching and compliance reporting are part of the proposal, not available in this sign-in workspace yet.</p>
+    </div>
+    <div class="card login-card">
+        <h3>Sign in or create an account</h3>
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="At least 6 characters" autocomplete="current-password" required>
+            </div>
+            <div class="row">
+                <button type="submit" name="action" value="login">Log in</button>
+                <button type="submit" name="action" value="register" class="secondary">Create account</button>
+            </div>
+        </form>
+    </div>
+</section>
 {% endblock %}
