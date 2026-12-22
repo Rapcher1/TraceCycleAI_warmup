@@ -367,6 +367,14 @@ def test_pages_include_mobile_viewport(client):
     assert 'name="viewport"' in html
 
 
+def test_login_page_has_one_complete_account_form(client):
+    html = client.get("/").get_data(as_text=True)
+    assert html.count('name="email"') == 1
+    assert html.count('name="password"') == 1
+    assert 'name="action" value="login"' in html
+    assert 'name="action" value="register"' in html
+
+
 def test_about_tracecycle_is_visible_when_logged_in_and_out(client, flask_app):
     assert "About TraceCycle" in client.get("/").get_data(as_text=True)
 
